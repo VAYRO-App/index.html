@@ -1,59 +1,33 @@
-# index.html
-# VAYRO – فايرو مشوارك يبدأ معنا  Premium Ride Booking Platform  ## Platforms - Android - iOS  ## Applications - Customer App - Driver App - Admin Dashboard  ## Launch Markets - Jordan - Bahrain  ## Brand - Black &amp; Gold  ## Languages - Arabic - English
+# VAYRO — فايرو
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VAYRO - فايرو</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-header { padding: 65px 15px; }
-.logo {
-  color: #d4af37;
-  font-size: 48px;
-  font-weight: bold;
-  letter-spacing: 5px;
-}
-h1 { color: #d4af37; font-size: 30px; }
-p { color: #ddd; font-size: 19px; }
-button {
-  background: #d4af37;
-  color: #080808;
-  border: 0;
-  padding: 15px 35px;
-  border-radius: 8px;
-  font-size: 18px;
-  font-weight: bold;
-}
-footer {
-  margin-top: 80px;
-  padding: 25px;
-  color: #aaa;
-  border-top: 1px solid #8b7025;
-}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">VAYRO</div>
-<h1>فايرو</h1>
-<p>مشوارك يبدأ معنا</p>
-<p>رحلتك القادمة تبدأ بخطوة واحدة</p>
-<button>قريباً انطلاق فايرو</button>
-</header>
-<footer>
-VAYRO © 2026
-<br><br>
-الأردن | البحرين
-</footer>
-</body>
-</html>
+نسخة ربط أولي مع Supabase.
+
+## الملفات
+- `index.html`: الواجهة.
+- `app.js`: تسجيل الدخول وحفظ/قراءة رحلات العميل من Supabase.
+- `styles.css`: التصميم.
+- `vercel.json`: إعداد النشر.
+
+## ما يعمل في هذه النسخة
+- تسجيل الدخول بالبريد وكلمة المرور.
+- إنشاء حساب عميل عبر Supabase Auth.
+- إدراج الرحلة في `public.trips` باستخدام `customer_id` للمستخدم الحالي.
+- قراءة رحلات العميل الحالي فقط.
+
+## متطلبات قاعدة البيانات والصلاحيات
+تعتمد النسخة على وجود جدول `profiles` بالأعمدة `id,email,full_name,country` وجدول `trips` بالأعمدة المستخدمة في `app.js`، وعلى سياسات RLS الحالية التي تسمح للمستخدم بإدراج رحلة يكون `customer_id = auth.uid()` وقراءة رحلاته.
+تأكد من تفعيل تأكيد البريد/إعدادات Auth المناسبة. لا تضع مفتاح `service_role` في المتصفح.
+
+## حدود هذه النسخة
+- لا يوجد تكامل دفع إلكتروني.
+- لا يوجد توزيع آلي للرحلات على السائقين؛ سياسة RLS الحالية لا تسمح بعرض الطلبات غير المعيّنة للسائقين.
+- واجهة الإدارة ليست لوحة آمنة مستقلة؛ يجب اختبارها بحساب admin وسياسات الإدارة قبل استخدامها.
+- لا تعتمد التعرفة التجريبية كتعرفة تشغيلية.
+
+
+## PWA files added
+- `manifest.json`: VAYRO app identity and store metadata.
+- `service-worker.js`: app-shell caching and offline fallback for the main page.
+- `icons/`: 192px, 512px, and maskable app icons.
+
+After uploading all files to the repository root, redeploy the site and re-run the URL in PWABuilder. Offline mode caches the app shell; live authentication and trip operations still require an internet connection.
